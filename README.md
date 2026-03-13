@@ -1,7 +1,7 @@
 <div align="center">
 
 # ✨ BLOOM AR STUDIO
-**Organic Motion • High-Fidelity AR • Spatial Bloom**
+**Organic Visualization • Dynamic Interaction • Spatial Effects**
 
 [![Vercel](https://img.shields.io/badge/Live_Demo-Vercel-FDB813?style=for-the-badge&logo=vercel)](https://ar-bloom-studio.vercel.app)
 [![Three.js](https://img.shields.io/badge/Three.js-r183-FF2D55?style=for-the-badge&logo=three.js)](https://threejs.org)
@@ -10,22 +10,22 @@
 
 ---
 
-### THE ESSENCE
-Bloom Studio is an experimental augmented reality playground focused on the intersection of organic form and digital interaction. It transforms static environments into dynamic spaces where high-quality 3D models respond to spatial touch and placement.
+### Overview
+Bloom Studio is an augmented reality playground focused on organic digital interaction. It transforms physical spaces into interactive environments where high-fidelity 3D models respond to spatial touch and surface placement.
 
-### ELITE FEATURES
-- **Dynamic Interaction**: Advanced selection logic and fluid gesture support (one-finger rotate, two-finger scale).
-- **Placement Vfx**: Custom procedural particle system that reacts to AR surface contact.
-- **Visual Palette**: Curated materials with high-end lighting and soft bloom effects.
-- **Universal AR**: Seamless cross-platform capability across both iOS and Android browsers.
+### Key Features
+- **Dynamic Interaction**: Advanced selection logic with synchronized rotation and scaling gestures.
+- **Visual Feedback**: Procedural particle systems that react to AR surface contact points.
+- **Materials**: High-end lighting coupled with soft bloom effects for a premium visual aesthetic.
+- **Compatibility**: Browser-native WebXR integration for seamless mobile experiences.
 
-### TECH ARCHITECTURE
+### Technical Overview
 - **Graphics Engine**: Three.js WebGL Renderer
-- **AR Pipeline**: WebXR Device API Integrated with Variant Launch
-- **Interface**: Custom-built HTML5/CSS3 overlay with hardware-accelerated transitions.
+- **AR Pipeline**: WebXR Device API + Variant Launch SDK
+- **Interface Architecture**: Custom UI overlay with hardware-accelerated animations and transitions.
 
 ---
 
 <div align="center">
-Transcending the boundary between pixels and reality.
+Defining the intersection of organic form and digital space.
 </div>
