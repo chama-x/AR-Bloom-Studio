@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <!-- Web App Manifest & Meta tags for native feel -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>Bloom AR Studio ✨</title>
+    
+    <!-- Variant Launch WebXR SDK for iOS cross-platform AR support (no auto-redirect) -->
+    <script src="https://launchar.app/sdk/v1?key=enmBGWVPGN7oVMYedmZiuhSP5hnslAK7"></script>
+    
+    <!-- Modern Android system font stack via Google Fonts for premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <!-- 
+      WebXR DOM Overlay Root 
+      Everything inside this container will be rendered over the AR camera feed
+    -->
+    <!-- Organic Bloom Intro Screen -->
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="svg-container">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bloomGradient" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FDB813" />
+                            <stop offset="100%" stop-color="#FF2D55" />
+                        </radialGradient>
+                    </defs>
+                    <!-- Petals -->
+                    <g class="petals">
+                        <path d="M100,100 Q120,60 100,20 Q80,60 100,100" fill="url(#bloomGradient)">
+                            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="0 100 100" dur="4s" repeatCount="indefinite" />
+                        </path>
+                        <path d="M100,100 Q140,80 180,100 Q140,120 100,100" fill="url(#bloomGradient)" transform="rotate(72 100 100)" />
+                        <path d="M100,100 Q120,140 100,180 Q80,140 100,100" fill="url(#bloomGradient)" transform="rotate(144 100 100)" />
+                        <path d="M100,100 Q60,120 20,100 Q60,80 100,100" fill="url(#bloomGradient)" transform="rotate(216 100 100)" />
+                        <path d="M100,100 Q150,50 150,150 Q50,150 100,100" fill="none" />
+                        <path d="M100,100 Q120,40 140,80 Q100,100 100,100" fill="url(#bloomGradient)" transform="rotate(288 100 100)" />
+                    </g>
+                    <!-- Core -->
+                    <circle cx="100" cy="100" r="15" fill="#FFF">
+                        <animate attributeName="r" values="15;18;15" dur="3s" repeatCount="indefinite" />
+                    </circle>
+                </svg>
+            </div>
+            <h1 class="intro-title">BLOOM STUDIO</h1>
+            <div class="student-id">ICT / 21 / 932</div>
+            <div class="intro-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <button id="enter-app-btn" class="enter-btn">BLOOM NOW</button>
+        </div>
+    </div>
+
+    <div id="overlay">
+        
+        <!-- Top Status Bar -->
+        <header id="status-bar" class="hidden">
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span id="status-text">Scanning for surfaces...</span>
+            </div>
+        </header>
+
+        <!-- Tracking Quality Prompt Overlay -->
+        <div id="tracking-prompt" class="hidden">
+            <div class="tracking-prompt-box">
+                <div class="icon">⚠️</div>
+                <p id="tracking-prompt-text">Initializing Tracking...</p>
+            </div>
+        </div>
+
+        <!-- Initial "Start AR" Screen -->
+        <div id="start-screen" class="panel">
+            <div class="header-icon">✨</div>
+            <h1 class="title">Bloom AR</h1>
+            <p class="subtitle">Experience immersive AR directly in your browser.</p>
+            <div class="loading-state" id="loading-container">
+                <div class="spinner"></div>
+                <p>Checking System Requirements</p>
+            </div>
+            
+            <!-- Standard Android WebXR Button Container -->
+            <div id="ar-button-container" class="hidden"></div>
+            
+            <!-- Custom iOS Variant Launch Button -->
+            <button id="launch-ios-btn" class="ios-launch-btn hidden">
+                Enter AR Experience
+            </button>
+            
+            <p class="warning" id="ar-warning" style="display: none;">WebXR AR is not supported on this device/browser.</p>
+        </div>
+
+        <!-- AR Instructions (Shown after entering AR, hidden on tap) -->
+        <div id="ar-instructions" class="hidden">
+            <div class="instruction-box">
+                <div class="icon">📱</div>
+                <p>Move your phone slowly around the room to map flat surfaces.</p>
+            </div>
+        </div>
+
+        <!-- Model Selection Controls -->
+        <nav id="controls" class="hidden">
+            <button id="btn-sunflower" class="control-btn active" data-color="#FFD700">💛 Sunflower</button>
+            <button id="btn-crystal" class="control-btn" data-color="#E0B0FF">🔮 Crystal</button>
+            <button id="btn-cube" class="control-btn" data-color="#00FFFF">🧊 Cyber Cube</button>
+            <button id="btn-clear" class="control-btn danger">🗑️ Clear All</button>
+        </nav>
+
+        <!-- Reticle Indicator (center screen marker) -->
+        <!-- Handled entirely in 3D, no DOM reticle needed for WebXR hit-test -->
+    </div>
+
+    <!-- Main JavaScript Modules -->
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
