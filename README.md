@@ -24,9 +24,6 @@ Bloom Studio is an experimental augmented reality playground focused on the inte
 - **AR Pipeline**: WebXR Device API Integrated with Variant Launch
 - **Interface**: Custom-built HTML5/CSS3 overlay with hardware-accelerated transitions.
 
-### STUDENT IDENTITY
-**Index**: `ICT / 21 / 932`
-
 ---
 
 <div align="center">
